@@ -59,9 +59,18 @@ def main(origen=1, destino=5):
     nx.draw_networkx_edges(G, pos, edge_color="#999999", arrows=True, arrowsize=15, width=1.5)
     edge_labels = {(u, v): f"{d['weight']} km" for u, v, d in G.edges(data=True)}
     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_size=8)
+    origins = [1, 10] #ids de cafeterias
 
     # Camino óptimo con Dijkstra
     try:
+        minimum_distance = 0
+        for origin in origins:
+            print(origin, destino)
+            distancia = nx.shortest_path_length(G, origen, destino, weight="weight")
+            if minimum_distance == 0 or distancia < minimum_distance:
+                minimum_distance = distancia
+                origen = origin
+            print(distancia)
         camino = nx.shortest_path(G, origen, destino, weight="weight")
         distancia = nx.shortest_path_length(G, origen, destino, weight="weight")
 
@@ -91,4 +100,4 @@ if __name__ == "__main__":
     # Cambia origen/destino si quieres probar otros
     origen = 1  # SmartCoffee Central
     destino = int(input("Ingresa el ID del cliente destino (2-10): "))
-    main(origen=1, destino=destino)
+    main(origen=10, destino=destino)
